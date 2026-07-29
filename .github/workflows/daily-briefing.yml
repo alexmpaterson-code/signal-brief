@@ -1,0 +1,70 @@
+name: Daily Signal Brief
+
+on:
+  schedule:
+    # GitHub Actions cron is UTC. GMT is UTC year-round.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Generate the briefing artifact without sending email
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-signal-brief
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    name: Generate and deliver
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-5.6' }}
+      OPENAI_REASONING_EFFORT: ${{ vars.OPENAI_REASONING_EFFORT || 'medium' }}
+      EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'resend' }}
+      EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ vars.SMTP_PORT }}
+      SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_USE_SSL: ${{ vars.SMTP_USE_SSL }}
+      SMTP_USE_STARTTLS: ${{ vars.SMTP_USE_STARTTLS }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Generate briefing
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: python -m briefing_agent run --no-send
+
+      - name: Generate and send briefing
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        run: python -m briefing_agent run
+
+      - name: Upload edition artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: signal-brief-${{ github.run_id }}
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7

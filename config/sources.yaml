@@ -1,0 +1,98 @@
+# All collection is limited to the last 24 hours by the application.
+# Feed failures are isolated: one unavailable publisher will not stop the briefing.
+
+watchlist:
+  # Canonical spellings and the variants supplied in the original brief.
+  - Saviynt
+  - Savient
+  - Sachin Nayyar
+  - Sachin Naya
+  - Jim Routh
+  - Jim Ruth
+  - David Lee
+  - Identity Jedi
+  - Henrique Teixeira
+  - Henrique Texeira
+  - Simon Gooch
+  # Additional established identity voices.
+  - Pam Dingle
+  - Ian Glazer
+  - Eric Olden
+  - Eve Maler
+  - Vittorio Bertocci
+
+trusted_domains:
+  - cisa.gov
+  - ncsc.gov.uk
+  - therecord.media
+  - krebsonsecurity.com
+  - bleepingcomputer.com
+  - securityweek.com
+  - techcrunch.com
+  - reuters.com
+  - apnews.com
+  - ft.com
+  - wsj.com
+  - economist.com
+  - saviynt.com
+  - theidentityjedi.com
+
+feeds:
+  - name: The Record
+    url: https://therecord.media/feed
+    category: Cybersecurity
+    priority: 1.8
+  - name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+    category: Cybersecurity
+    priority: 1.8
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+    category: Cybersecurity
+    priority: 1.5
+  - name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+    category: Cybersecurity
+    priority: 1.3
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    category: Artificial Intelligence
+    priority: 0.8
+  - name: Saviynt
+    url: https://saviynt.com/blog/rss.xml
+    category: Identity & Access
+    priority: 2.8
+
+google_news_queries:
+  - name: Identity and access
+    query: '"identity security" OR "identity governance" OR "identity and access management" OR IAM OR IGA'
+    category: Identity & Access
+    priority: 1.5
+  - name: Identity leaders
+    query: '"Sachin Nayyar" OR "Jim Routh" OR "Identity Jedi" OR "Henrique Teixeira" OR "Simon Gooch" OR Saviynt'
+    category: Identity & Access
+    priority: 3.0
+  - name: Identity Jedi direct
+    query: 'site:theidentityjedi.com/p ("David Lee" OR identity OR IAM)'
+    category: Identity & Access
+    priority: 3.2
+  - name: CISA alerts and advisories
+    query: 'site:cisa.gov ("cybersecurity advisory" OR "emergency directive" OR "known exploited")'
+    category: Cybersecurity
+    priority: 2.5
+  - name: Major cyber incidents
+    query: 'cyberattack OR ransomware OR "data breach" OR "actively exploited"'
+    category: Cybersecurity
+    priority: 1.7
+  - name: AI strategic news
+    query: '("artificial intelligence" OR AI) (security OR regulation OR enterprise OR chips)'
+    category: Artificial Intelligence
+    priority: 0.8
+  - name: Technology industry
+    query: 'technology industry (antitrust OR regulation OR earnings OR acquisition OR sanctions)'
+    category: Technology & Markets
+    priority: 0.5
+  - name: World, economy and technology
+    query: '(geopolitics OR economy OR trade OR sanctions) (technology OR cyber OR semiconductors OR AI)'
+    category: Geopolitics & Economics
+    priority: 0.5
