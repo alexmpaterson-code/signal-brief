@@ -55,6 +55,9 @@ def run(
     ranked = score_articles(
         articles,
         watchlist=list(source_config.get("watchlist", [])),
+        thought_leaders=list(
+            source_config.get("identity_thought_leaders", [])
+        ),
         trusted_domains=list(source_config.get("trusted_domains", [])),
         now=now,
     )

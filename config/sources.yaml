@@ -21,6 +21,24 @@ watchlist:
   - Eve Maler
   - Vittorio Bertocci
 
+# People whose substantive original analysis should outrank routine incident
+# coverage. Spelling variants are included because feed metadata is inconsistent.
+identity_thought_leaders:
+  - Sachin Nayyar
+  - Sachin Naya
+  - Jim Routh
+  - Jim Ruth
+  - David Lee
+  - Identity Jedi
+  - Henrique Teixeira
+  - Henrique Texeira
+  - Simon Gooch
+  - Pam Dingle
+  - Ian Glazer
+  - Eric Olden
+  - Eve Maler
+  - Vittorio Bertocci
+
 trusted_domains:
   - cisa.gov
   - ncsc.gov.uk

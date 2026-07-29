@@ -21,6 +21,8 @@ class Article:
     priority_hint: float = 0.0
     content: str = ""
     matched_watchlist: list[str] = field(default_factory=list)
+    matched_thought_leaders: list[str] = field(default_factory=list)
+    breach_classification: str = ""
     score: float = 0.0
 
     def to_prompt_dict(self) -> dict[str, Any]:
@@ -33,6 +35,8 @@ class Article:
             "article_excerpt": self.content[:2_500],
             "category_hint": self.category_hint,
             "watchlist_matches": self.matched_watchlist,
+            "identity_thought_leader_matches": self.matched_thought_leaders,
+            "breach_classification": self.breach_classification,
             "machine_priority_score": round(self.score, 2),
         }
 

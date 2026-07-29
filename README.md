@@ -28,9 +28,12 @@ copying any publisher's brand, logo, or page design.
 6. Uploads the generated HTML, text, and source-linked JSON as a private
    workflow artifact for seven days.
 
-Routine product announcements, promotional posts, listicles, and repeated
-coverage are explicitly de-prioritised. If fewer than three eligible stories
-are available, the agent withholds the email instead of padding it.
+Routine breaches, product announcements, promotional posts, listicles, and
+repeated coverage are explicitly de-prioritised. Breaches rise to the editorial
+desk only when there is evidence of systemic, cross-industry, nation-state,
+supply-chain, critical-infrastructure, or similarly exceptional consequence.
+If fewer than three eligible stories are available, the agent withholds the
+email instead of padding it.
 
 ## Identity watchlist
 
@@ -48,6 +51,10 @@ Edit [`config/sources.yaml`](config/sources.yaml) to add people, feeds, trusted
 domains, or Google News queries. A watchlist match raises editorial priority
 but does not automatically force promotional or low-impact content into the
 brief.
+
+Names under `identity_thought_leaders` receive an additional priority boost,
+including when the name appears in feed author or source metadata. This makes
+substantive original analysis more likely to outrank routine breach reporting.
 
 ## Publish and configure
 
