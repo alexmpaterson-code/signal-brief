@@ -8,26 +8,26 @@
     <style>
       @media only screen and (max-width: 640px) {
         .shell { width: 100% !important; }
-        .page { padding: 22px 20px 28px !important; }
-        .masthead { font-size: 36px !important; letter-spacing: -1.5px !important; }
-        .story-title { font-size: 24px !important; line-height: 29px !important; }
+        .page { padding: 22px 20px 26px !important; }
+        .masthead { font-size: 37px !important; letter-spacing: -1.6px !important; }
+        .story-title { font-size: 25px !important; line-height: 30px !important; }
         .story-number { width: 44px !important; font-size: 24px !important; }
         .story-copy { padding-left: 14px !important; }
       }
     </style>
   </head>
-  <body style="margin:0;padding:0;background:#d9d6cf;color:#171717;-webkit-text-size-adjust:100%;">
+  <body style="margin:0;padding:0;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
       {{ briefing.executive_summary[:145] }}
     </div>
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#d9d6cf;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#ffffff;">
       <tr>
-        <td align="center" style="padding:24px 10px;">
-          <table class="shell" role="presentation" width="680" cellspacing="0" cellpadding="0" border="0" style="width:680px;max-width:680px;background:#f7f3e9;border-top:6px solid #b2161b;box-shadow:0 2px 12px rgba(0,0,0,.12);">
+        <td align="center" style="padding:28px 10px;">
+          <table class="shell" role="presentation" width="680" cellspacing="0" cellpadding="0" border="0" style="width:680px;max-width:680px;background:#ffffff;border-top:7px solid #e3120b;border-bottom:1px solid #111111;">
             <tr>
-              <td class="page" style="padding:30px 44px 36px;">
+              <td class="page" style="padding:32px 44px 30px;">
                 {% if preview %}
-                <div style="margin:0 0 18px;padding:8px 12px;background:#f0dfb5;border:1px solid #c9aa65;color:#40300d;font:700 11px/15px Arial,sans-serif;letter-spacing:1.3px;text-align:center;">
+                <div style="margin:0 0 20px;padding:8px 12px;background:#fff3f2;border:1px solid #e7aaa6;color:#61100c;font:700 11px/15px Arial,Helvetica,sans-serif;letter-spacing:1.2px;text-align:center;">
                   DEMONSTRATION EDITION · ILLUSTRATIVE CONTENT, NOT LIVE NEWS
                 </div>
                 {% endif %}
@@ -35,26 +35,26 @@
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                   <tr>
                     <td align="center">
-                      <div style="font:700 10px/14px Arial,sans-serif;letter-spacing:3.2px;text-transform:uppercase;color:#b2161b;margin-bottom:8px;">
+                      <div style="display:inline-block;padding:5px 9px;background:#e3120b;font:700 10px/14px Arial,Helvetica,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#ffffff;margin-bottom:10px;">
                         Identity · Cyber · AI · Power
                       </div>
-                      <div class="masthead" style="font:700 48px/50px Georgia,'Times New Roman',serif;letter-spacing:-2.4px;color:#111;">
+                      <div class="masthead" style="font:700 48px/50px Georgia,'Times New Roman',serif;letter-spacing:-2.2px;color:#111111;">
                         The Signal Brief
                       </div>
-                      <div style="margin-top:11px;padding:9px 0 8px;border-top:1px solid #1b1b1b;border-bottom:3px double #1b1b1b;font:700 11px/15px Arial,sans-serif;letter-spacing:1.25px;text-transform:uppercase;color:#3d3b36;">
+                      <div style="margin-top:12px;padding:9px 0 8px;border-top:1px solid #111111;border-bottom:3px double #111111;font:700 11px/15px Arial,Helvetica,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#333333;">
                         {{ date_label }} &nbsp;·&nbsp; 06:00 GMT edition &nbsp;·&nbsp; {{ story_rows|length }} essential stories
                       </div>
                     </td>
                   </tr>
                 </table>
 
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:28px;background:#eee8db;border-left:4px solid #b2161b;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:28px;background:#f3f3f1;border-left:4px solid #e3120b;">
                   <tr>
                     <td style="padding:20px 22px 21px;">
-                      <div style="font:700 10px/14px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#b2161b;margin-bottom:8px;">
+                      <div style="font:700 10px/14px Arial,Helvetica,sans-serif;letter-spacing:1.7px;text-transform:uppercase;color:#e3120b;margin-bottom:9px;">
                         Executive summary
                       </div>
-                      <div style="font:700 19px/27px Georgia,'Times New Roman',serif;color:#1b1b1b;">
+                      <div style="font:400 18px/28px Arial,Helvetica,sans-serif;color:#171717;">
                         {{ briefing.executive_summary }}
                       </div>
                     </td>
@@ -62,38 +62,38 @@
                 </table>
 
                 {% for row in story_rows %}
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-bottom:1px solid #bbb5a9;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-bottom:1px solid #d2d2cf;">
                   <tr>
-                    <td style="padding:29px 0 30px;vertical-align:top;">
+                    <td style="padding:30px 0 31px;vertical-align:top;">
                       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                         <tr>
-                          <td class="story-number" width="56" style="width:56px;vertical-align:top;font:700 29px/32px Georgia,'Times New Roman',serif;color:#b2161b;">
+                          <td class="story-number" width="56" style="width:56px;vertical-align:top;font:700 29px/32px Georgia,'Times New Roman',serif;color:#e3120b;">
                             {{ "%02d"|format(loop.index) }}
                           </td>
-                          <td class="story-copy" style="vertical-align:top;padding-left:18px;border-left:1px solid #c8c1b4;">
-                            <div style="font:700 10px/14px Arial,sans-serif;letter-spacing:1.35px;text-transform:uppercase;color:#68635b;">
+                          <td class="story-copy" style="vertical-align:top;padding-left:18px;border-left:1px solid #bdbdb9;">
+                            <div style="font:700 10px/14px Arial,Helvetica,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#60605d;">
                               {{ row.story.category.value }}
-                              <span style="color:#b2161b;">&nbsp;·&nbsp; {{ row.story.priority.value }}</span>
+                              <span style="color:#e3120b;">&nbsp;·&nbsp; {{ row.story.priority.value }}</span>
                             </div>
-                            <div class="story-title" style="margin-top:7px;font:700 28px/33px Georgia,'Times New Roman',serif;letter-spacing:-.35px;color:#111;">
+                            <div class="story-title" style="margin-top:8px;font:700 28px/34px Georgia,'Times New Roman',serif;letter-spacing:-.3px;color:#111111;">
                               {{ row.story.headline }}
                             </div>
-                            <div style="margin-top:11px;font:400 16px/24px Georgia,'Times New Roman',serif;color:#2b2a27;">
+                            <div style="margin-top:12px;font:400 16px/25px Arial,Helvetica,sans-serif;color:#252525;">
                               {{ row.story.summary }}
                             </div>
-                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:15px;">
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:16px;">
                               <tr>
-                                <td style="padding:11px 13px;background:#e8e2d5;">
-                                  <span style="font:700 10px/15px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#b2161b;">Why it matters</span>
-                                  <span style="font:400 13px/19px Arial,sans-serif;color:#33312d;"> &nbsp;{{ row.story.why_it_matters }}</span>
+                                <td style="padding:12px 14px;background:#f3f3f1;border-top:2px solid #111111;">
+                                  <span style="font:700 10px/16px Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#e3120b;">Why it matters</span>
+                                  <span style="font:400 14px/21px Arial,Helvetica,sans-serif;color:#303030;"> &nbsp;{{ row.story.why_it_matters }}</span>
                                 </td>
                               </tr>
                             </table>
-                            <div style="margin-top:14px;font:700 11px/16px Arial,sans-serif;letter-spacing:.3px;">
-                              <a href="{{ row.article.url }}" style="color:#171717;text-decoration:none;border-bottom:1px solid #b2161b;">
+                            <div style="margin-top:15px;font:700 11px/17px Arial,Helvetica,sans-serif;letter-spacing:.25px;">
+                              <a href="{{ row.article.url }}" style="color:#111111;text-decoration:none;border-bottom:1px solid #e3120b;">
                                 Read {{ row.article.source }} &rarr;
                               </a>
-                              <span style="font-weight:400;color:#7b766e;">
+                              <span style="font-weight:400;color:#737370;">
                                 &nbsp; {{ row.article.published_at.strftime("%H:%M") }} GMT
                               </span>
                             </div>
@@ -104,22 +104,6 @@
                   </tr>
                 </table>
                 {% endfor %}
-
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                  <tr>
-                    <td align="center" style="padding-top:26px;">
-                      <div style="font:italic 14px/20px Georgia,'Times New Roman',serif;color:#4b4842;">
-                        Signal over noise. No more than five stories, selected from the preceding 24 hours.
-                      </div>
-                      <div style="margin-top:16px;font:400 10px/16px Arial,sans-serif;letter-spacing:.45px;color:#777168;">
-                        AI-assisted editorial selection from linked public sources. Verify source reporting before acting on material decisions.
-                      </div>
-                      <div style="margin-top:17px;color:#b2161b;font:700 18px/20px Georgia,'Times New Roman',serif;">
-                        ◆
-                      </div>
-                    </td>
-                  </tr>
-                </table>
               </td>
             </tr>
           </table>

@@ -6,10 +6,11 @@ shape them. It runs as a GitHub Action at **06:00 GMT**, selects only the
 **three to five highest-priority stories from the preceding 24 hours**, and
 sends one polished executive email.
 
-The editorial design is an original broadsheet treatment: warm paper, strong
-serif typography, restrained red accents, numbered stories, and compact
-executive analysis. It takes cues from serious financial newspapers without
-copying any publisher's brand, logo, or page design.
+The editorial design is an original broadsheet treatment: a clean white canvas,
+serif display headlines, highly readable sans-serif body text, restrained red
+accents, numbered stories, and compact executive analysis. It takes cues from
+serious financial newspapers without copying any publisher's brand, logo, or
+page design.
 
 ![Email preview](docs/briefing-preview.png)
 
