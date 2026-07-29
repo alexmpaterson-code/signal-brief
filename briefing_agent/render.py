@@ -102,10 +102,4 @@ def render_plain_text(
                 "",
             ]
         )
-    lines.extend(
-        [
-            "The Signal Brief selects only the highest-priority developments "
-            "published during the preceding 24 hours.",
-        ]
-    )
-    return "\n".join(lines)
+    return "\n".join(lines).rstrip()
