@@ -2,8 +2,8 @@ name: Daily Signal Brief
 
 on:
   schedule:
-    # GitHub Actions cron is UTC. GMT is UTC year-round.
-    - cron: "0 6 * * *"
+    # GitHub Actions cron is UTC. Minute 17 avoids the high-load hour boundary.
+    - cron: "17 6 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

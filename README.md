@@ -2,7 +2,7 @@
 
 The Signal Brief is a source-driven daily intelligence agent for identity,
 cybersecurity, AI, technology, and the political and economic developments that
-shape them. It runs as a GitHub Action at **06:00 GMT**, selects only the
+shape them. It runs as a GitHub Action at **06:17 GMT**, selects only the
 **three to five highest-priority stories from the preceding 24 hours**, and
 sends one polished executive email.
 
@@ -112,10 +112,11 @@ From GitHub, open **Actions → Daily Signal Brief → Run workflow**. Select
 
 ## Schedule and delivery semantics
 
-The workflow uses `0 6 * * *`. GitHub interprets scheduled workflows in UTC,
-which is the same as GMT throughout the year. GitHub schedules are not
-real-time timers and can occasionally queue late during service load; the
-edition label remains the 06:00 GMT briefing.
+The workflow uses `17 6 * * *`. GitHub interprets scheduled workflows in UTC,
+which is the same as GMT throughout the year. Minute 17 avoids the high-load
+start-of-hour boundary where GitHub warns that scheduled events may be delayed
+or dropped. GitHub schedules are still not real-time timers and can
+occasionally queue late; the edition label remains the 06:00 GMT briefing.
 
 Scheduled workflows run from the default branch. Keep Actions enabled and the
 repository active. The `concurrency` group prevents overlapping runs, while
